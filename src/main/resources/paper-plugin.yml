@@ -1,0 +1,87 @@
+name: EnthusiaKOTH
+version: '0.3.0-SNAPSHOT'
+main: net.badgersmc.ek.EnthusiaKothPlugin
+api-version: '1.21'
+authors: [BadgersMC]
+description: Modular KOTH framework for Enthusia, powered by Nexus.
+
+dependencies:
+  server:
+    EnthusiaAdvancements:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    EnthusiaLoreItems:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    EnthusiaTags:
+      load: OMIT
+      required: false
+      join-classpath: true
+    LumaGuilds:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    PlaceholderAPI:
+      load: BEFORE
+      required: true
+      join-classpath: true
+    Vault:
+      load: BEFORE
+      required: false
+      join-classpath: true
+    WorldGuard:
+      load: BEFORE
+      required: true
+      join-classpath: true
+
+permissions:
+  enthusiakoth.command:
+    default: true
+    description: Use the /ekoth command
+  enthusiakoth.player:
+    default: true
+    description: Standard player KOTH permissions
+    children:
+      enthusiakoth.command: true
+  enthusiakoth.admin:
+    default: op
+    description: Administrative KOTH commands and maintenance
+    children:
+      enthusiakoth.command: true
+      enthusiakoth.start.advanced: true
+      enthusiakoth.flare.use: true
+      enthusiakoth.privatetest: true
+      enthusiakoth.test.start: true
+      enthusiakoth.test.join: true
+      enthusiakoth.protection.bypass: true
+  enthusiakoth.start.basic:
+    default: op
+    description: Start a player-paid KOTH at the basic configured cost
+  enthusiakoth.start.advanced:
+    default: op
+    description: Start a player-paid KOTH at the advanced configured cost
+    children:
+      enthusiakoth.start.basic: true
+  enthusiakoth.flare.use:
+    default: op
+    description: Use KOTH flare items (also requires a manual start tier)
+  enthusiakoth.privatetest:
+    default: op
+    description: Legacy private-test management permission
+    children:
+      enthusiakoth.test.start: true
+  enthusiakoth.test.start:
+    default: op
+    description: Start or cancel private KOTH tests
+    children:
+      enthusiakoth.command: true
+  enthusiakoth.test.join:
+    default: false
+    description: Join staff-access private KOTH tests
+    children:
+      enthusiakoth.command: true
+  enthusiakoth.protection.bypass:
+    default: op
+    description: Perform intentional player maintenance inside protected KOTH regions
